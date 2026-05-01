@@ -169,6 +169,16 @@
             background: var(--accent-color);
             border-radius: 4px;
         }
+.chapter-container { /* Cambia esto por el nombre de tu clase */
+    max-width: 90%;       /* Evita que el cuadro toque los bordes del cel */
+    margin: 20px auto;    /* Lo mantiene centrado */
+    padding: 15px;
+    word-wrap: break-word; /* ¡IMPORTANTE! Corta las palabras largas */
+    overflow-wrap: break-word;
+    overflow-y: auto;      /* Permite bajar (scroll) si el texto es muy largo */
+    max-height: 70vh;     /* Limita la altura para que no desaparezca el botón de "siguiente" */
+    box-sizing: border-box; /* Asegura que el padding no estire el cuadro */
+}
     </style>
 </head>
 <body>
