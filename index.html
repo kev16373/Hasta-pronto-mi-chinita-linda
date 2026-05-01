@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nuestra Historia: El Libro</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --paper-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #ff4d4d;
+            --shadow-color: rgba(255, 77, 77, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .book-container {
+            width: 100%;
+            max-width: 500px;
+            height: 750px;
+            max-height: 85vh;
+            background: var(--paper-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            box-shadow: 0 0 20px var(--shadow-color);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            position: relative;
+            justify-content: space-between;
+            background-image: radial-gradient(#2a2a2a 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .cover-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            border: 2px double var(--accent-color);
+            padding: 20px;
+            background: linear-gradient(135deg, #121212, #1a1a1a);
+        }
+
+        .cover-title {
+            font-size: 36pt;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .cover-subtitle {
+            font-size: 14pt;
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+
+        .cover-author {
+            font-size: 11pt;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-top: 40px;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .chapter-title {
+            font-size: 20pt;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .page-text {
+            font-size: 12pt;
+            line-height: 1.8;
+            text-align: justify;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            color: #d8d8d8;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 10pt;
+            color: var(--accent-color);
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 11pt;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .start-btn {
+            padding: 12px 30px;
+            font-size: 13pt;
+            margin-top: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pequeño scrollbar personalizado para el teléfono */
+        .page-text::-webkit-scrollbar {
+            width: 4px;
+        }
+        .page-text::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container" id="book">
+        <div class="cover-container" id="cover">
+            <div class="cover-title">Nuestra Historia</div>
+            <div class="cover-subtitle">Todo lo que quería vivir contigo</div>
+            <div style="width: 80px; height: 1px; background: #ff4d4d;"></div>
+            <div class="cover-author">ESCRITO CON EL CORAZÓN</div>
+            <button class="start-btn" onclick="startReading()">Comenzar a leer</button>
+        </div>
+
+        </div>
+<!-- ... todo tu contenido anterior (títulos, capítulos, etc.) ... -->
+
+    <!-- Audio oculto -->
+    <audio id="musicaFondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón flotante elegante -->
+    <button onclick="document.getElementById('musicaFondo').play()" 
+            style="position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: #d4a373; color: white; border: none; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+        🎵
+    </button>
+
+</body>
+
+    <script>
+        const chapters = [
+            {
+                title: "El Inicio de Todo",
+                content: "Todo comenzó con un simple mensaje, una coincidencia que el destino decidió cruzar en mi camino. No sabía que detrás de esa pantalla se encontraba la persona que redefiniría mi concepto de amor. Esa primera conversación fue el prólogo de la historia más hermosa que jamás imaginé escribir, descubriendo poco a poco una complicidad que superaba cualquier distancia."
+            },
+            {
+                title: "Esa Sensación Única",
+                content: "Hay algo en ti que no he logrado encontrar en ninguna otra parte del mundo, una mezcla de paz y adrenalina que solo tú logras provocar en mí con un simple mensaje a veces me detengo a pensar en cómo es posible que, estando en continentes diferentes, tengas la capacidad de influir tanto en mi día a día, de ser ese motor que me empuja a levantarme con ganas de comerme el mundo es una sensación que trasciende lo físico es saber que, aunque nos separen miles de kilómetros entre Guatemala y España, nuestras mentes están conectadas en una sintonía que nadie más entiende."
+            },
+            {
+                title: "Lo que me haces sentir",
+                content: "Me pongo a pensar en todo lo que todavía causas en mí y es una mezcla de emociones que no se apaga, es como un eco que se queda guardado y me recuerda que fuiste la persona que más me movió el mundo sin necesidad de estar cerca físicamente, me haces sentir una nostalgia extraña porque aunque ya no hablamos me queda esa sensación de que contigo aprendí lo que es preocuparse de verdad por alguien más allá de la distancia entre Guatemala y España, me haces sentir que a pesar de que ahora cada quien sigue su camino hubo momentos donde tú eras mi única motivación para darle ir gimnasio y para concentrarme en mis estudios de computación porque quería ser mejor para ti, es una sensación de vacío mezclada con gratitud por los recuerdos de cuando el anillo de promesa significaba un futuro juntos que ahora se siente tan lejano, me haces sentir que aunque ya no seas mi confidente sigo guardando todas esas palabras y esas metas que compartimos como si fueran parte de quien soy ahora, me causas una sensación de madurez a la fuerza porque aceptar que ya no somos nada duele pero también me hace valorar."
+            },
+            {
+                title: "Tus Ojos, Mi Refugio",
+                content: "Me acuerdo perfectamente de las veces que nos quedábamos mirando a través de la cámara y sentía que el mundo se detenía por completo, tus ojos tenían esa chispa que lograba calmar cualquier estrés que tuviera por las tareas del colegio o por los problemas del día a día, eran el lugar donde me sentía seguro y donde no necesitaba decir nada porque tú ya lo entendías todo con una sola mirada, me haces falta en esos momentos donde buscaba ese brillo para sentir que todo iba a estar bien a pesar de la distancia tan grande que nos separaba entre Guatemala y España, me pongo a pensar en cómo algo tan simple como tu mirada podía darme tanta paz y motivarme y seguir solo para que te sintieras orgullosa de mí, tus ojos eran mi refugio favorito porque en ellos no existían los kilómetros ni las fronteras y por un momento sentía que estábamos juntos aunque estuviéramos a un océano de distancia, ahora que las cosas son diferentes y ya no nos hablamos me queda el recuerdo de ese brillo que me acompañó en tantas veces fuiste mi luz en los momentos de confusión y aunque hoy ya no seamos nada no puedo negar que tus ojos fueron el mapa que me guio durante todo el tiempo que duró lo nuestro y que sigo guardando esa imagen en mi mente como el lugar más tranquilo en el que alguna vez estuve."
+            },
+            {
+                title: "La Magia de Escucharle",
+                content: "Podría haber pasado horas enteras escuchándote hablar sin cansarme nunca porque tu voz tenía una melodía que lograba desconectarme de todo lo demás, era esa magia especial que me hacía olvidar que estábamos a miles de kilómetros entre Guatemala y España y me hacía sentir que estabas justo aquí a mi lado, me encantaba la forma en que te apasionabas contando tus cosas y cómo tu risa espontánea se convertía en el mejor sonido de mi día, era mi compañía constante, ahora que estamos en silencio y que ya no somos nada me doy cuenta de cuánto espacio llenaba tu voz en mi rutina diaria, extraño esa sensación de paz que me daba escucharte decir mi nombre o simplemente contarte mis problemas sabiendo que eras mi mejor confidente y la persona que mejor sabía cómo calmar mis duda aunque hoy ese audio ya no llegue y el chat esté vacío sigo recordando el tono de tu voz como la banda sonora de la historia más bonita que me tocó vivir, fue una magia real que se quedó grabada en mi mente y que sigo guardando como el recuerdo de lo que alguna vez nos hizo sentir invencibles frente a cualquier distancia.."
+            },
+            {
+                title: "Nuestro Primer 'Te Amo'",
+                content: "Ese momento quedó grabado en mi mente como si fuera ayer porque fue el instante donde todo lo que sentía finalmente encontró las palabras correctas para salir, recuerdo el nervio y la emoción de soltar ese primer te amo a través de la pantalla y sentir que el corazón me latía a mil por hora mientras esperaba tu reacción, fue el sello de una promesa silenciosa que decidí cumplir con cada mensaje y con cada detalle que tuvimos, me hiciste sentir que a pesar de la distancia entre Guatemala y nosotros esa palabra tenía la fuerza suficiente para unir nuestros mundos por completo, antes de decírtelo lo pensé mil veces pero cuando por fin lo hice sentí un alivio enorme porque ya no podía guardar más ese sentimiento que me motivaba a ser mejor en todo lo que hacía, ese te amo fue el inicio de una etapa donde te convertiste en mi prioridad absoluta y en la razón por la que el anillo de promesa cobró todo su sentido, aunque hoy las cosas hayan cambiado y ya no hablemos no puedo borrar la verdad de lo que sentí en ese segundo donde el mundo se detuvo y solo existíamos nosotros dos conectados."
+            },
+            {
+                title: "La Distancia no es Barrera",
+                content: "Siempre me repetía que los kilómetros eran solo un número y que no tenían el poder de apagar lo que sentíamos porque nuestra conexión era mucho más fuerte que cualquier mapa, me esforzaba cada día por demostrarte que estar en Guatemala mientras tú estabas en España no iba a ser un impedimento para ser el hombre que estuviera ahí para ti en cada momento importante, me despertaba con la idea de que cada mensaje y cada videollamada nos acercaba un poco más quería que cuando finalmente nos viéramos encontraras a la mejor versión de mí,a través de la pantalla que me hacían sentir que te podía tocar con solo estirar la mano, el anillo que te entregué fue mi declaración de guerra contra la distancia y mi promesa de que el sacrificio de no tenerte cerca valdría la pena cuando estuviéramos juntos allá, aunque ahora el silencio sea lo que nos separa y ya no seamos nada me queda la lección de que fui capaz de amar y de entregar todo mi carisma y mi lealtad a una historia que me enseñó que el corazón no entiende de geografía, fuiste el desafío más bonito que me tocó enfrentar, siempre recordaré que por un tiempo logramos que el océano entre nosotros pareciera solo un pequeño charco que estábamos dispuestos a cruzar."
+            },
+            {
+                title: "Sueños en España",
+                content: "Me pasaba las noches imaginando cómo sería el momento de aterrizar y verte ahí esperándome para por fin borrar esos miles de kilómetros que nos separaban, cada vez que  me esforzaba en el gimnasio lo hacía pensando en que cada paso me acercaba más a esa vida que visualicé contigo allá en España, soñaba con caminar por las calles contigo sin tener que mirar una pantalla para saber que estabas a mi lado y con compartir esos momentos cotidianos que la distancia nos robaba todos los días, mi mayor meta era cumplir la promesa de viajar para encontrarnos y demostrarte que todo el esfuerzo desde Guatemala había valido la pena solo por ese abrazo que nos debíamos, en mis sueños planeaba desde los lugares que visitaríamos hasta las conversaciones que tendríamos frente a frente sin interrupciones de señal ni horarios diferentes, el anillo que te di era el recordatorio de que mi corazón ya había hecho maletas y que solo faltaba que mi cuerpo llegara a donde tú estabas."
+            },
+            {
+                title: "Tu Risa, Mi Melodía",
+                content: "Si pudiera embotellar el sonido de tu risa, lo haría para escucharlo cada vez que el mundo se pusiera ruidoso es el sonido más puro que conozco y el que mejor sabe curar mis tristezas e esa chispa que alegra mis días incluso cuando la distancia pesa un poco más.."
+            },
+            {
+                title: "Lo que Aprendí de Ti",
+                content: "Me enseñaste a mirar las cosas con más paciencia y a entender que el amor de verdad se trata de saber escuchar incluso cuando el silencio pesa, aprendí de ti que la distancia no es solo una prueba de resistencia sino una oportunidad para fortalecer la confianza y la lealtad hacia alguien que está al otro lado del mar, me mostraste una forma de ser mucho más tierno ycomprensivo queyo no conocía de mí mismo y me ayudaste a valorar los detalles invisibles que realmente hacen que una conexión sea especial, gracias a ti entendí que se puede sentir una complicidad absoluta con una persona a pesar de no haber compartido el mismo aire físico durante tanto tiempo entre Guatemala y España, me enseñaste a ser más maduro en mis reacciones y a entender que cada persona tiene su propio mundo y sus propias batallas que merecen respeto y apoyo incondicional, aprendí a disfrutar de las esperas y a encontrar belleza en la nostalgia de echar de menos a alguien que se ha vuelto fundamental para tu equilibrio emociona."
+            },
+            {
+                title: "Un Futuro Juntos",
+                content: "No solo te quiero para hoy o para mañana me pasaba las horas diseñando en mi mente una vida entera a tu lado donde los kilómetros entre Guatemala y España dejaban de ser el protagonista de nuestra historia para darle paso a las cosas más sencillas como compartir un café por la mañana o decidir qué película ver un domingo por la tarde, soñaba con ese futuro donde no hacían falta las despedidas frente a una cámara porque caminaríamos de la mano por cualquier calle con la seguridad de que al final del día regresaríamos al mismo hogar, te imaginaba presente en cada uno de mis éxitos y apoyándome en mis días más grises siendo ese equipo invencible que siempre dijimos que seríamos frente a cualquier obstáculo que el mundo nos pusiera enfrente, mi plan siempre fue que este amor a distancia fuera solo el prólogo de una vida llena de viajes y de metas compartidas donde cada esfuerzo que hacía tenía como destino final estar contigo para siempre, quería construir un lugar seguro donde tu risa fuera la banda sonora de todos mis días y donde pudiéramos crecer juntos aprendiendo el uno del otro sin miedos ni fronteras que nos limitaran la felicidad, pusé toda mi fe y mi lealtad en la idea de que lo nuestro era para toda la vida y que el anillo que llevabas era el contrato más importante que alguna vez había firmado con el destino"
+            },
+            {
+                title: "Tus Detalles",
+                content: "Me detengo a pensar en esas pequeñas cosas que te hacían única y que nadie más lograba notar a simple vista como la forma en que tus ojos brillaban de una manera distinta cuando hablabas de algo que realmente te apasionaba, me encantaba descubrir cada una de tus manías, tenías una forma de gesticular que me hipnotizaba y que hacía que cada videollamada entre Guatemala y España fuera como ver mi película favorita una y otra vez sin cansarme nunca de los detalles, extraño la complicidad de tus risas a medias y cómo sabías exactamente qué decir para cambiarme el ánimo sin necesidad de hacer grandes esfuerzos simplemente siendo tú misma con esa esencia que te hace tan especial, me acuerdo de tu estilo tan auténtico y de cómo lograbas que hasta lo más sencillo se viera elegante porque tu belleza siempre vino de adentro hacia afuer no puedo evitar sonreír al recordar que tuve la suerte de conocer cada rincón de tu personalidad y de enamorarme de esas pequeñas cosas que otros pasan por alto pero que para mí lo eran todo."
+            },
+           {
+    title: "La Fuerza de tu Apoyo",
+    content: "Me acuerdo de esos momentos donde el mundo se sentía demasiado pesado y de cómo bastaba un mensaje tuyo para que mi perspectiva cambiara por completo porque tenías ese don de hacerme sentir que no había obstáculo lo suficientemente grande si tú estabas de mi lado, tu apoyo no era solo estar presente a través de una pantalla entre Guatemala y España sino la forma en que confiabas en mi esencia incluso cuando yo mismo dudaba de mis capacidades."
+},
+            {
+                title: "El Aroma de tu Recuerdo",
+                content: "A veces cierro los ojos y parece que el viento trae consigo un rastro de esa esencia tan tuya que se quedaba impregnada en mis pensamientos después de cada charla, es increíble cómo la memoria es capaz de recrear sensaciones tan vívidas que por un segundo olvido los miles de kilómetros que separan Guatemala de España solo para sentirte cerca de nuevo, me queda el aroma de los momentos compartidos y de esa fragancia a felicidad que inundaba mi habitación cada vez que tu rostro aparecía en mi pantalla llenándolo todo con tu carisma, guardo el recuerdo de tu frescura y de esa energía limpia que transmitías en cada palabra de apoyo que me dabas cuando más lo necesitaba, era como si tu presencia tuviera un perfume propio compuesto de lealtad y de esa madurez que tanto me enseñaste a valorar durante nuestro tiempo juntos."
+            },
+            {
+                title: "Nuestras Canciones",
+                content: "Cada letra de Álvaro Díaz o de esas canciones que compartimos parece haber sido escrita pensando en nosotrosMe sucede muy seguido que voy caminando y de pronto suena una de esas melodías que solíamos compartir y en un segundo me transporto a esos momentos donde la música era el puente perfecto para unir Guatemala y España, cada letra que nos enviábamos era una forma de decirnos todo lo que sentíamos porque encontrábamos en los artistas nuestra mejor manera de confesarnos amor y lealtad."
+            },
+            {
+                title: "Tu Valentía",
+                content: "Me quedaba asombrado cada vez que me contabas cómo enfrentabas tus días y las decisiones tan firmes que tomabas para construir tu propio camino, porque siempre vi en ti una fuerza especial que te hacía destacar sobre los demás, aprendí a admirar esa valentía con la que encarabas tus miedos y la madurez con la que asumías tus responsabilidades allá me inspiraba ver que no te rendías ante las dificultades y que siempre tenías esa garra para defender lo que creías correcto demostrando una lealtad hacia ti misma que me parecía simplemente admirable, tu valentía no era solo hacer grandes cosas sino tener el coraje de mostrarte vulnerable conmigo y de confiarme tus batallas internas con esa honestidad que siempre te caracterizó, tenías una forma de levantarte después de cada caída que me hacía sentir que nada podía detenerte y que cualquier meta que te propusieras estaba destinada a ser tuya gracias a esa determinación inquebrantable, me enseñaste que ser valiente también es saber poner límites y buscar la propia felicidad."
+            },
+            {
+                title: "Las Madrugadas Hablando",
+                content: "Esas horas donde el mundo duerme y solo existimos nosotros dos. Las confesiones, los planes absurdos y las risas contenidas para no despertar a nadie sonmis tesoros más valiosos y los que más recuerdo cuando estoy lejos de ti."
+            },
+            {
+                title: "Lo Especial que Eres",
+                content: "Me pongo a pensar en qué es lo que te hace tan distinta a todas las personas que he conocido y llego a la conclusión de que tienes una esencia que no se puede explicar con palabras porque es algo que se siente en la forma en que iluminas cualquier conversación con tu carisma, eres especial por esa mezcla de madurez y ternura que manejas y por la manera en que logras que lo ordinario se vuelva extraordinario simplemente con tu presencia a través de la distancia entre Guatemala y España, siempre admiré tu autenticidad y esa lealtad que demuestras a tus principios y a la gente que quieres porque en un mundo donde todo parece pasajero tú siempre fuiste real y transparente conmigo."
+            },
+            {
+                title: "Mi Promesa para Ti",
+                content: "A pesar de que el destino nos haya llevado por caminos que hoy parecen no cruzarse quiero que sepas que sigo manteniendo firme esa promesa silenciosa de guardarte en un lugar donde el rencor no tiene espacio y donde solo habita el agradecimiento por todo lo que fuimos, mi promesa para ti siempre fue y será desearte una felicidad tan inmensa que logre borrar cualquier rastro de tristeza que la vida te presente en España porque alguien con tu luz merece que el mundo entero se rinda a sus pies, te prometí lealtad incluso en la distancia y hoy cumplo esa palabra respetando tu ausencia y atesorando cada secreto que me confiaste en nuestras madrugadas de sinceridad absoluta a través de la red entre Guatemala y tu ciudad, me comprometí conmigo mismo a ser un mejor hombre gracias a todo lo que me enseñaste y a llevar tu carisma como una lección de vida que me recordará siempre que el amor de verdad es capaz de transformar el alma para siempre, aunque ya no pueda decírtelo de frente sigo cumpliendo el juramento de no olvidarte nunca y de celebrar tus triunfos desde mi rincón del mundo con la misma alegría que si estuviera ahí para abrazarte y decirte lo orgulloso que me siento de ti, esta promesa no depende de que estemos juntos sino de la huella imborrable que dejaste en mi corazón."
+            },
+            {
+                title: "El Brillo de tu Alma",
+                content: "Más allá de lo que mis ojos podían ver a través de una cámara me cautivó esa luz interna que irradias y que tiene la capacidad de dar calma incluso en los días más grises, porque tienes un alma noble que se percibía en cada palabra de apoyo y en cada gesto de lealtad que compartiste conmigo desde España hasta Guatemala, ese brillo de tu alma es lo que realmente nos mantuvo unidos y lo que hacía que nuestras pláticas tuvieran un sentido tan profundo que iba mucho más allá de cualquier carisma superficial, me enseñaste a ver la belleza en la sinceridad y en la transparencia de tus sentimientos logrando que yo pusiera toda mi confianza en esa esencia tan pura que tienes para tratar a los demás y para enfrentar la vida con integridad, era ese brillo el que me hacía sentir seguro y el que me recordaba que a pesar de la distancia estaba conectando con alguien verdaderamente excepcional que dejaba una huella positiva en todo lo que tocaba, extraño perderme en la profundidad de tu forma de ser y en esa bondad natural que te hace brillar sin necesidad de esforzarte porque tu luz nace de la coherencia entre lo que piensas y lo que sientes."
+            },
+            {
+                title: "Caminando de la Mano",
+                content: "Aunque el océano se interpusiera entre Guatemala y España siempre sentí que nuestras almas caminaban al mismo paso porque logramos una sincronía tan perfecta que no hacían falta los pies para sentir que avanzábamos juntos hacia un mismo horizonte, me encantaba esa sensación de seguridad que me daba saber que te tenía a mi lado en cada decisión importante y que mi mano estaba metafóricamente entrelazada con la tuya dándonos la fuerza necesaria para enfrentar cualquier desafío con lealtad y carisma, cada vez que compartíamos un sueño o planeábamos un encuentro sentía que estábamos trazando un mapa propio donde la distancia era solo un detalle técnico frente a la inmensidad de lo que estábamos construyendo con cada palabra de apoyo, fuiste mi compañera de ruta en los momentos de incertidumbre y la persona que me enseñó que caminar de la mano es más un acto de fe y de presencia emocional que un simple contacto físico."
+            },
+            {
+                title: "Tu Impacto en Mí",
+                content: "Es increíble mirar atrás y darme cuenta de cuánto cambió mi forma de ver el mundo desde que entraste en mi vida porque dejaste una marca tan profunda que hoy me reconozco en muchos de los gestos y valores que aprendí a tu lado, tu impacto en mí fue mucho más allá de las palabras bonitas ya que me enseñaste el verdadero significado de la lealtad y la importancia de ser valiente para defender lo que uno siente con honestidad, me hiciste cuestionar mis propios miedos y me diste la seguridad necesaria para mostrarme tal cual soy sin necesidad de filtros ni de pretensiones logrando que descubriera una versión de mí mucho más madura y consciente"
+            },
+            {
+                title: "Nuestra Complicidad",
+                content: "Esa forma en que nos entendemos sin decir una sola palabra Una mirada, un gesto, y ya sabemos lo que el otro está pensando es una conexión que trasciende lo físico."
+            },
+            {
+                title: "La Paciencia del Amor",
+                content: "Esperar por ti es la decisión más fácil que he tomado porque sé que lo que nos espera al final de este camino es mucho más grande que cualquier espera."
+            },
+            {
+                title: "Tu Dulzura",
+                content: "Tienes una forma de tratarme que me derrite tu dulzura es mi bálsamo personal contra el estrés y las preocupaciones del día a día, haciéndome olvidar todo lo malo."
+            },
+            {
+                title: "Lo que Viene",
+                content: "Estoy emocionado por todo lo que nos falta por vivir los viajes, las cenas, los retos y los triunfos. Cada paso que doy, lo doy pensando en que tú vas conmigo."
+            },
+            {
+                title: "Tu Inteligencia",
+                content: "Me encanta cómo piensas, cómo analizas las cosas y cómo siempre tienes una perspectiva interesante eres mi persona favorita para conversar de todo y de nada."
+            },
+            {
+                title: "Mi Lugar Favorito",
+                content: "Me di cuenta de que mi lugar favorito en el mundo no se encuentra en ningún mapa ni tiene coordenadas específicas porque ese sitio sagrado era simplemente cualquier momento donde nuestras voces se cruzaban y el resto del universo dejaba de existir para nosotros, mi lugar favorito era esa sensación de calma que me dabas cuando me contabas tus cosas sintiendo que no había refugio más seguro que tu carisma y esa forma tan tuya de hacerme sentir en casa a pesar de los miles de kilómetros de distancia, era en nuestras pláticas donde yo encontraba la paz que tanto buscaba y donde mi alma se sentía libre de ser ella misma sin miedos ni reservas porque tú habías construido un hogar a base de lealtad y de palabras que sanaban cualquier herida, extraño esa calidez de saber que mi refugio estaba a un mensaje o a una llamada de distancia y que no importaba qué tan difícil se pusiera el día siempre podía regresar a ti para recuperar las fuerzas "
+            },
+            {
+                title: "Gracias por Existir",
+                content: "Si tuviera que resumir todo lo que siento en una sola frase sería simplemente darte las gracias por existir y por haber cruzado tu camino con el mío de una forma tan mágica que todavía hoy me parece un sueño, te agradezco por ser esa luz que desde España iluminó mis días en Guatemala y por permitirme conocer la profundidad de tu alma que es sin duda lo más valioso que he tenido la suerte de encontrar, gracias por tu carisma y por esa forma tan auténtica de entregarte a los demás que me enseñó a valorar la vida desde una perspectiva mucho más noble y llena de esperanza, me siento afortunado de haber compartido contigo momentos de una lealtad inquebrantable donde aprendí que el amor de verdad no pide nada a cambio más que la felicidad de la otra persona, gracias por cada palabra de aliento y por cada silencio compartido donde las almas se entendían sin necesidad de explicaciones porque tu sola presencia en este mundo ya es motivo suficiente para sentirme agradecido con el destino, me diste una lección de madurez y de valentía que guardo como mi tesoro más preciado y por eso siempre voy a celebrar que existas aunque ya no sea a mi lado."
+            },
+            {
+                title: "El Valor de Nosotros",
+                content: "Lo que tenemos es sagrado para mí lo cuido como el tesoro más grande porque sé que conexiones así se encuentran una vez en la vida."
+            },
+            {
+                title: "Tu Inspiración",
+                content: "Eres mi musa me inspiras a escribir, a crear, a trabajar y a ser la mejor versión de mí mismo para poder darte todo lo que te mereces."
+            },
+            {
+                title: "Nuestros Chistes Internos",
+                content: "Esas bromas que solo nosotros entendemos y que nos hacen reír en los momentos menos oportunos son el pegamento que hace nuestra relación tan divertida."
+            },
+            {
+                title: "Tu Presencia en mi Mente",
+                content: "A veces me sorprendo a mí mismo sonriendo en medio de la nada porque de pronto un pensamiento tuyo cruza mi mente y es como si por un instante el tiempo se detuviera para recordarme lo afortunado que fui al tenerte, tu presencia en mi mente no conoce de horarios te has quedado grabada en los detalles más pequeños de mi rutina como una luz que ilumina incluso mis momentos más solitarios, te busco inconscientemente en las frases de los libros que leo y en los paisajes que veo imaginando qué dirías tú o cómo reaccionarías con ese carisma que siempre te hizo tan especial ante mis ojos, te has vuelto el refugio donde mis pensamientos descansan cuando el mundo exterior se vuelve demasiado ruidoso y la lealtad que construimos se manifiesta en la forma en que sigo respetando tu recuerdo con cada pensamiento de cariño que te envío al otro lado del océano"
+            },
+            {
+                title: "Superando Obstáculos",
+                content: "Hemos pasado por momentos de duda y cansancio, pero siempre hemos salido adelante nuestra resiliencia es la prueba de que estamos hechos el uno para el otro."
+            },
+            {
+                title: "Tu Estilo Único",
+                content: "Amo tu forma de vestir, tus gustos musicales, tus hobbies todo lo que te hace ser tú eres auténtica y eso es lo que más me atrae de ti."
+            },
+            {
+                title: "El Calor de tu Voz",
+                content: "Cuando me siento solo, solo necesito escuchar un audio tuyo para sentirme acompañado tu voz tiene el poder de calmar cualquier tormenta interna."
+            },
+            {
+                title: "Tu Bondad con los Demás",
+                content: "Veo cómo tratas a las personas y a los animales, y me enamoro más tu corazón es enorme y no tiene límites para dar amor."
+            },
+            {
+                title: "La Seguridad que me Das",
+                content: "Lo que más valoraba de tenerte en mi vida era esa sensación de paz absoluta que me inundaba cada vez que hablábamos porque lograbas que todas mis dudas y temores se disiparan con solo escuchar tu voz."
+            },
+            {
+                title: "Tu Pasión",
+                content: "Me fascinaba escucharte hablar sobre las cosas que te apasionaban porque tus ojos brillaban de una manera distinta y tu voz adquiría una seguridad que me hacía admirarte cada vez más aunque hoy ya no compartamos esas metas y el silencio sea nuestra realidad sigo celebrando desde lejos tu fuego interno y deseando que nunca dejes de perseguir aquello que hace vibrar tu corazón con tanta fuerza"
+            },
+            {
+                title: "Noches de Confesiones",
+                content: "Recordar aquellas noches donde nos contamos nuestros secretos más oscuros y nuestros miedos más profundos Eso nos unió de una forma inquebrantable."
+            },
+            {
+                title: "Eres mi Prioridad",
+                content: "Hubo un tiempo donde mi primer pensamiento al despertar y el último antes de dormir siempre llevaban tu nombre porque lograste posicionarte en el lugar más importante de mi vida sin que apenas me diera cuenta, no importaba qué tan ocupado estuviera mi día en Guatemala siempre encontraba el espacio y la energía para dedicarte toda mi atención porque escucharte y saber de ti se había vuelto mi prioridad absoluta por encima de cualquier otro plan o interés personal, me encantaba demostrarte con hechos y con palabras que tu bienestar era lo que más me importaba y que estaba dispuesto a mover cielo y tierra con tal de sacarte una sonrisa o de hacerte sentir acompañada a pesar de los kilómetros que nos separaban, mi lealtad hacia ti no conocía de horarios ni de excusas porque cuando alguien se vuelve tu prioridad dejas de ver el esfuerzo como una carga y lo empiezas a ver como el regalo más grande que puedes ofrecer, puse todo mi carisma y mi sinceridad en construir un lazo donde tú siempre te sintieras valorada y protegida sabiendo que en mi jerarquía de afectos nadie ocupaba un puesto tan alto como el tuyo."
+            },{
+    title: "Lo que me Queda por Decir",
+    content: "Si tuviera la oportunidad de hablarte una última vez te diría que no me arrepiento de nada de lo que vivimos porque cada mensaje y cada promesa valieron la pena por el simple hecho de haberte conocido de verdad, me queda decirte que aunque hoy el silencio sea nuestra única respuesta siempre voy a guardar un respeto profundo por la mujer que me enseñó a amar sin ver..."
+},
+            {
+                title: "Lo que me Queda por Decir",
+                content: "Aunque escribiera mil páginas, nunca sería suficiente para expresar todo lo que siento la satisfacción de haber compartido mi carisma con alguien tan excepcional como tú y de haber construido un refugio de palabras que durante mucho tiempo fue mi lugar favorito en el mundo"
+            },
+            {
+                title: "Nuestra Historia de Película",
+                content: "A veces me pongo a repasar todo lo que vivimos y me doy cuenta de que nuestra conexión tenía todos los elementos de una de esas historias que parecen escritas para la pantalla grande porque logramos que lo imposible se sintiera natural a pesar de los miles de kilómetros entre Guatemala y España, cada videollamada era como una escena donde el mundo exterior desaparecía y solo quedábamos nosotros dos construyendo un universo propio lleno de risas espontáneas y de esas miradas que decían mucho más que cualquier guion ensayado, me encantaba la adrenalina de sentir que estábamos desafiando las reglas de la distancia y que nuestro carisma mutuo era el motor que mantenía viva la trama de un amor que se sentía épico y real al mismo tiempo."
+            },
+            {
+                title: "Tu Apoyo Incondicional",
+                content: "Lo que más valoraba de nosotros era esa certeza absoluta de que podía ser yo mismo sin miedo a ser juzgado porque tu apoyo siempre fue esa red de seguridad que me permitía lanzarme a cualquier reto con la frente en alto, no importaba qué tan difícil fuera el día o qué tan grandes fueran mis dudas porque siempre encontraba en ti la palabra justa y la paciencia necesaria para ayudarme a ver las cosas con más claridad a través de la distancia entre Guatemala y España, me diste una confianza que no se compra con nada y me enseñaste que la verdadera lealtad se demuestra en los momentos donde el mundo parece ponerse en contra y tú decides quedarte a pesar de todo, tu carisma y tu forma de ver la vida me servían de guía cuando me sentía perdido y me dabas esa fuerza extra para seguir adelante simplemente sabiendo que creías en mí de una manera tan honesta."
+            },
+            {
+                title: "El Brillo en mis Ojos",
+                content: "Era increíble cómo solo ver tu nombre en la pantalla lograba encender una chispa en mi mirada que nadie más podía provocar, mis amigos y la gente que me rodeaba en Guatemala notaban de inmediato cuando estaba hablando contigo porque mi cara se iluminaba por completo y ese brillo en mis ojos delataba la felicidad que sentía de tenerte presente a pesar de estar en España, me hacías sentir una ilusión tan pura que se me escapaba por la vista y no podía ocultar lo mucho que me emocionaba cada palabra que me decías o cada gesto que hacías durante nuestras videollamadas, ese brillo era el reflejo de una conexión que iba más allá de lo físico y de una lealtad que sentía vibrar en cada conversación donde compartíamos nuestra forma de ver la vida, me dabas una energía que me hacía ver todo con más color y con más ganas de comerme el mundo simplemente porque sabía que tú estabas ahí para compartir esa luz conmigo."
+            },
+            {
+                title: "Cuidando de Ti",
+                content: "A pesar de la distancia y de que hoy ya no formo parte de tu día a día me descubro muchas veces deseando de corazón que la vida te trate con la misma ternura que tú siempre me diste, cuidando de ti desde el silencio y esperando que cada paso que des en España esté lleno de luz y de personas que sepan valorar la joya que eres tal como yo lo hice, me queda esa sensación de protección que no se apaga porque quererte significó también querer tu bienestar por encima de mis propios deseos de tenerte cerca, espero que nunca te falte una razón para sonreír y que esa fuerza que tienes para enfrentar el mundo te siga guiando hacia todas las metas que alguna vez me confiaste en nuestras madrugadas de pláticas infinitas, aunque ya no sea yo quien escuche tus miedos o quien te dé ánimos cuando las cosas se ponen difíciles sigo enviándote mis mejores deseos para que encuentres la paz y la felicidad que tanto te mereces, fuiste mi prioridad durante tanto tiempo que cuidar de tu recuerdo se ha vuelto una forma de agradecer todo lo bueno que trajiste a mi vida desde que cruzamos la primera palabra, me reconforta saber que alguna vez fui tu refugio y que pusimos toda nuestra lealtad en construir algo que aunque hoy se haya transformado en memoria."
+            },
+            {
+                title: "Un Brindis por Nosotros",
+                content: "Hoy quiero levantar una copa imaginaria por todo lo que fuimos y por la valentía que tuvimos al entregarnos a una historia que desafió la lógica y la distancia entre Guatemala y España, brindo por las risas que compartimos por esos momentos de complicidad absoluta donde sentíamos que el mundo entero nos pertenecía a través de una pantalla, brindo por el carisma que nos unió y por la labia que usamos para acortar los kilómetros con palabras llenas de cariño y de sueños que en su momento fueron nuestra única verdad, por las noches de confesiones y por la lealtad que nos prometimos cuando el futuro parecía una meta alcanzable y llena de luz, quiero celebrar que nos atrevimos a sentir con intensidad y que nos permitimos ser vulnerables el uno con el otro descubriendo facetas que nadie más conocía de nosotros, aunque hoy el destino nos haya llevado por caminos diferentes y el silencio sea el protagonista de nuestro presente no puedo evitar agradecer cada segundo de felicidad que me regalaste y la forma en que tu presencia transformó mi realidad por completo, brindo por la persona que fuiste para mí y por el hombre en el que me convertí a tu lado aprendiendo que el amor de verdad deja huellas que el tiempo no puede borrar tan fácilmente."
+            },
+            {
+                title: "Te Amo Más que Ayer",
+                content: "Me pongo a pensar en cómo este sentimiento fue transformándose desde algo sencillo hasta convertirse en la fuerza más grande de mi vida y me doy cuenta de que cada día que pasaba encontraba una razón nueva para quererte con más intensidad que el anterior, no era solo una frase que nos decíamos por costumbre sino la realidad de sentir que con cada charla y con cada confesión a medianoche te volvías más indispensable para mi equilibrio emocional, te amaba más cada vez que descubría una nueva faceta de tu personalidad o cuando compartíamos esos sueños que solo nosotros dos entendíamos a pesar de los kilómetros que separaban Guatemala de España, era un amor que se alimentaba de tu paciencia, de tu risa y de esa forma tan única que tenías de hacerme sentir especial sin necesidad de grandes gestos."
+            },
+            {
+                title: "El Final del Libro, El Inicio de la Vida",
+                content: "Este libro digital termina aquí, eres el amor de mi vida si Ashley hoy 1/05/26 te sigo diciendo que eres el amor de mi vida aunque no me hayas amado como prometiste como tanto lo decias, yo? yo sigo aquí, pero tu hazte esta pregunta valia la pena tratarme así?  me gustaba esa sensación de despertar y saber que mi corazón ya no era solo mío porque te pertenecía un poco más que el día de ayer gracias a la confianza que fuimos construyendo paso a paso, pusé toda mi lealtad en este sentimiento porque creía ciegamente en que lo nuestro superaría cualquier barrera y que ese amor acumulado sería el motor para todo lo que vendría después, aunque hoy el silencio sea lo que nos rodea y ya no seamos nada no puedo negar que hubo un tiempo donde cada segundo a tu lado me hacía sentir que el amor no tiene límites, recuerda yo no me fui por mi voluntad me fui porque así tu lo quisiste me dañaste mucho cuando yo solo queria conocer todo de ti y amarte aun así sintete contenta aun que hayas sido muy mala conmigo aun te espero."
+            }
+        ];
+
+        const book = document.getElementById('book');
+        let currentPage = 0;
+
+        // Construir las páginas
+        chapters.forEach((chapter, index) => {
+            const pageDiv = document.createElement('div');
+            pageDiv.className = 'page';
+            pageDiv.id = `page-${index}`;
+            pageDiv.innerHTML = `
+                <div>
+                    <div class="chapter-title">Capítulo ${index + 1}: ${chapter.title}</div>
+                    <div class="page-text">${chapter.content}</div>
+                </div>
+                <div class="footer">
+                    <span>Para Ashley</span>
+                    <span>Pág. ${index + 1} de 50</span>
+                </div>
+                <div class="nav-buttons">
+                    <button onclick="prevPage()">&larr; Anterior</button>
+                    <button onclick="nextPage()">Siguiente &rarr;</button>
+                </div>
+            `;
+            book.appendChild(pageDiv);
+        });
+
+        function startReading() {
+            document.getElementById('cover').style.display = 'none';
+            currentPage = 0;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+        }
+
+        function nextPage() {
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage = (currentPage + 1) % chapters.length;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+        }
+
+        function prevPage() {
+            document.getElementById(`page-${currentPage}`).classList.remove('active');
+            currentPage = (currentPage - 1 + chapters.length) % chapters.length;
+            document.getElementById(`page-${currentPage}`).classList.add('active');
+        }
+
+    </script>
+</body>
+</html>
